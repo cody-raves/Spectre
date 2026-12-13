@@ -35,7 +35,6 @@ import net.spectre.client.module.impl.misc.AutoReconnectModule;
 import net.spectre.client.module.impl.misc.AutoRelogModule;
 import net.spectre.client.module.impl.misc.AutoReplenishModule;
 import net.spectre.client.module.impl.misc.ChatMacroModule;
-import net.spectre.client.module.impl.misc.ClutchModule;
 import net.spectre.client.module.impl.misc.CoordSnapperModule;
 import net.spectre.client.module.impl.misc.DonutNoFallModule;
 import net.spectre.client.module.impl.misc.FakeStats;
@@ -171,7 +170,6 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new SpamModule(),
          new CoordSnapperModule(),
          new ChatMacroModule(),
-         new ClutchModule(),
          new NameProtectModule(),
          new NoInvLeakModule(),
          new FakeStats(),
