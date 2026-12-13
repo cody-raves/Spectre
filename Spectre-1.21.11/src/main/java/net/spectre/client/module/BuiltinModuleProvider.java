@@ -12,6 +12,8 @@ import net.spectre.client.module.impl.client.WindowsModule;
 import net.spectre.client.module.impl.client.AnticheatModule;
 import net.spectre.client.module.impl.combat.AimAssistModule;
 import net.spectre.client.module.impl.combat.AutoInvTotemModule;
+import net.spectre.client.module.impl.combat.BackTrackModule;
+import net.spectre.client.module.impl.combat.BlinkModule;
 import net.spectre.client.module.impl.combat.CrystalAuraModule;
 import net.spectre.client.module.impl.combat.CrystalMacroModule;
 import net.spectre.client.module.impl.combat.CrystalOptimizerModule;
@@ -130,6 +132,8 @@ public final class BuiltinModuleProvider implements ModuleProvider {
    public List<ClientModule> createModules() {
       return List.of(
          new AimAssistModule(),
+         new BackTrackModule(),
+         new BlinkModule(),
          new SingleAnchorMacroModule(),
          new CrystalMacroModule(),
          new CrystalAuraModule(),
