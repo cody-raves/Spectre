@@ -74,6 +74,7 @@ import net.spectre.client.module.impl.movement.NoJumpDelayModule;
 import net.spectre.client.module.impl.movement.SneakModule;
 import net.spectre.client.module.impl.movement.SpeedModule;
 import net.spectre.client.module.impl.movement.SpiderModule;
+import net.spectre.client.module.impl.movement.SpinModule;
 import net.spectre.client.module.impl.movement.SprintModule;
 import net.spectre.client.module.impl.movement.TridentBoostModule;
 import net.spectre.client.module.impl.render.AtmosphereModule;
@@ -192,6 +193,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new SneakModule(),
          new SpeedModule(),
          new SpiderModule(),
+         new SpinModule(),
          new SprintModule(),
          new NoJumpDelayModule(),
          new TridentBoostModule(),
