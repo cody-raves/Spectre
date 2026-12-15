@@ -119,6 +119,15 @@ import net.spectre.client.module.impl.render.TrajectoriesModule;
 import net.spectre.client.module.impl.render.XrayModule;
 import net.spectre.client.module.impl.render.ZoomModule;
 import net.spectre.client.module.impl.render.character.CharacterModule;
+import net.spectre.client.module.impl.raven.RavenClientModules;
+import net.spectre.client.module.impl.raven.RavenCombatModules;
+import net.spectre.client.module.impl.raven.RavenHotkeyModules;
+import net.spectre.client.module.impl.raven.RavenMinigameModules;
+import net.spectre.client.module.impl.raven.RavenMovementModules;
+import net.spectre.client.module.impl.raven.RavenOtherModules;
+import net.spectre.client.module.impl.raven.RavenPlayerModules;
+import net.spectre.client.module.impl.raven.RavenRenderModules;
+import net.spectre.client.module.impl.raven.RavenWorldModules;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
@@ -131,7 +140,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
 
    @Override
    public List<ClientModule> createModules() {
-      return List.of(
+      List<ClientModule> modules = new java.util.ArrayList<>(List.of(
          new AimAssistModule(),
          new BackTrackModule(),
          new BlinkModule(),
@@ -252,6 +261,16 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new net.spectre.client.module.impl.misc.BuilderModule(),
          new TracersModule(),
          new PerformanceModule()
-      );
+      ));
+      modules.addAll(RavenCombatModules.create());
+      modules.addAll(RavenMovementModules.create());
+      modules.addAll(RavenPlayerModules.create());
+      modules.addAll(RavenWorldModules.create());
+      modules.addAll(RavenRenderModules.create());
+      modules.addAll(RavenMinigameModules.create());
+      modules.addAll(RavenOtherModules.create());
+      modules.addAll(RavenClientModules.create());
+      modules.addAll(RavenHotkeyModules.create());
+      return modules;
    }
 }

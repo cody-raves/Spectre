@@ -19,6 +19,15 @@ public final class ModuleCategory {
    public static final ModuleCategory BASE_RAID = register("BASE_RAID", "Base Raid", ModuleCategory.Icon.HOUSE);
    public static final ModuleCategory BASE_BUILDER = register("BASE_BUILDER", "Base Builder", ModuleCategory.Icon.PAPYRUS);
    public static final ModuleCategory VISUALS = register("VISUALS", "Visuals", ModuleCategory.Icon.MONITOR);
+   public static final ModuleCategory RAVEN_COMBAT = register("RAVEN_COMBAT", "Raven Combat", ModuleCategory.Icon.CROSSHAIR);
+   public static final ModuleCategory RAVEN_MOVEMENT = register("RAVEN_MOVEMENT", "Raven Movement", ModuleCategory.Icon.CHEVRON);
+   public static final ModuleCategory RAVEN_PLAYER = register("RAVEN_PLAYER", "Raven Player", ModuleCategory.Icon.HOUSE);
+   public static final ModuleCategory RAVEN_WORLD = register("RAVEN_WORLD", "Raven World", ModuleCategory.Icon.RING);
+   public static final ModuleCategory RAVEN_RENDER = register("RAVEN_RENDER", "Raven Render", ModuleCategory.Icon.EYE);
+   public static final ModuleCategory RAVEN_MINIGAMES = register("RAVEN_MINIGAMES", "Raven Minigames", ModuleCategory.Icon.MONITOR);
+   public static final ModuleCategory RAVEN_OTHER = register("RAVEN_OTHER", "Raven Other", ModuleCategory.Icon.GRID);
+   public static final ModuleCategory RAVEN_CLIENT = register("RAVEN_CLIENT", "Raven Client", ModuleCategory.Icon.GHOST);
+   public static final ModuleCategory RAVEN_HOTKEY = register("RAVEN_HOTKEY", "Raven Hotkey", ModuleCategory.Icon.ANKH);
    private final String id;
    private final String displayName;
    private final ModuleCategory.Icon icon;
