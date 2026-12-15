@@ -289,13 +289,22 @@ public final class ClickGuiRenderer {
       ImDrawList dl = ImGui.getWindowDrawList();
       dl.addRectFilled(ImGui.getWindowPosX(), ImGui.getWindowPosY(), ImGui.getWindowPosX() + rail, ImGui.getWindowPosY() + contentH - 8, studioColor(0x231810, 1), 9);
       studioText(dl, ImGui.getWindowPosX() + 14, ImGui.getWindowPosY() + 13, "WORKSPACE", 0x7ACDF4);
-      renderWorkspaceCategory(null, "All modules", 42, rail, dt);
-      float rowY = 92;
-      for (ModuleCategory category : ModuleCategory.values()) {
-         renderWorkspaceCategory(category, category.displayName(), rowY, rail, dt);
-         rowY += 43;
+      float toggleY = contentH - 8F - 50F;
+      float categoryListH = Math.max(40F, toggleY - 46F);
+      ImGui.setCursorPos(4, 40);
+      if (ImGui.beginChild("##studio_category_scroll", rail, categoryListH, false, 24)) {
+         float rowY = 2F;
+         renderWorkspaceCategory(null, "All modules", rowY, rail, dt);
+         rowY += 43F;
+         for (ModuleCategory category : ModuleCategory.values()) {
+            renderWorkspaceCategory(category, category.displayName(), rowY, rail, dt);
+            rowY += 43F;
+         }
+         ImGui.dummy(1F, rowY + 8F);
+         applySmoothScroll("studio_categories_scroll", dt);
       }
-      ImGui.setCursorPos(12, Math.max(rowY + 20, contentH - 90));
+      ImGui.endChild();
+      ImGui.setCursorPos(12, toggleY);
       if (ImGui.invisibleButton("##studio_enabled", rail - 24, 34)) {
          workspaceEnabledOnly = !workspaceEnabledOnly;
          workspaceGridAt = System.nanoTime();
