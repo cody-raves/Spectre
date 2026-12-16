@@ -39,7 +39,7 @@ final class SkyEngine {
    private final SkyGfx auroraMesh = new SkyGfx("Spectre aurora", SkyGfx.GLOW, CURTAINS.length * AURORA_SEG * AURORA_ROWS);
    private final SkyGfx objects = new SkyGfx("Spectre sky visitors", SkyGfx.PAINT, 128);
    private final SkyGfx moon = new SkyGfx("Spectre ghost moon", SkyGfx.PAINT, 96);
-   private final SkyGfx moonGlow = new SkyGfx("Spectre ghost moon glow", SkyGfx.GLOW, 128);
+   private final SkyGfx moonGlow = new SkyGfx("Spectre ghost moon glow", SkyGfx.GLOW, 192);
    private final SkyGfx sun = new SkyGfx("Spectre spectral sun", SkyGfx.PAINT, 96);
    private final SkyGfx corona = new SkyGfx("Spectre solar corona", SkyGfx.GLOW, 192);
    private final float[] dirX = new float[STARS];

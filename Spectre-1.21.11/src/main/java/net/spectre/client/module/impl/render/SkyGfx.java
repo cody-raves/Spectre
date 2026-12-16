@@ -37,6 +37,7 @@ final class SkyGfx {
    private final int maxQuads;
    private ByteBufferBuilder bytes;
    private GpuBuffer buffer;
+   private long bufferCapacity;
    private int indexCount;
    private boolean built;
 
@@ -75,11 +76,27 @@ final class SkyGfx {
             return;
          }
 
-         if (this.buffer == null) {
-            this.buffer = RenderSystem.getDevice().createBuffer(() -> this.label, 40, this.maxQuads * 4L * VERTEX_SIZE);
+         int uploadBytes = mesh.vertexBuffer().remaining();
+         if (uploadBytes <= 0) {
+            this.indexCount = 0;
+            return;
          }
 
-         RenderSystem.getDevice().createCommandEncoder().writeToBuffer(this.buffer.slice(0L, mesh.vertexBuffer().remaining()), mesh.vertexBuffer());
+         // GpuBuffer.slice is range checked. Keep the tracked capacity larger than
+         // the upload so an exact-end slice is not rejected by the 1.21.11 backend.
+         if (this.buffer == null || uploadBytes > this.bufferCapacity) {
+            if (this.buffer != null) {
+               this.buffer.close();
+            }
+            long required = (long)uploadBytes + VERTEX_SIZE * 4L;
+            this.buffer = RenderSystem.getDevice().createBuffer(() -> this.label, 40, required);
+            this.bufferCapacity = required;
+         }
+
+         if (uploadBytes > this.bufferCapacity) {
+            throw new IllegalStateException(this.label + " upload exceeds GPU buffer capacity: " + uploadBytes + " > " + this.bufferCapacity);
+         }
+         RenderSystem.getDevice().createCommandEncoder().writeToBuffer(this.buffer.slice(0L, uploadBytes), mesh.vertexBuffer());
          this.indexCount = mesh.drawState().indexCount();
       }
    }
@@ -128,6 +145,7 @@ final class SkyGfx {
       }
 
       this.buffer = null;
+      this.bufferCapacity = 0L;
       this.bytes = null;
       this.indexCount = 0;
       this.built = false;
