@@ -40,7 +40,11 @@ final class ModuleListRows {
          }
       }
 
-      float k = 1.0F - (float)Math.exp(-12.0F * dt);
+      float speed = GuiPalette.animations() ? Math.max(0.05F, GuiPalette.animationSpeed()) : 50.0F;
+      float k = 1.0F - (float)Math.exp(-12.0F * dt * speed);
+      if (speed >= 50.0F) {
+         k = 1.0F;
+      }
 
       for (int i = this.rows.size() - 1; i >= 0; i--) {
          ModuleListRows.Row row = this.rows.get(i);

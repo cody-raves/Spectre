@@ -62,7 +62,16 @@ public final class SpectreWidgets {
    }
 
    public static int c(int color) {
-      return ImGui.getColorU32i(color);
+      int mapped = switch (color) {
+         case -461582 -> GuiPalette.text();
+         case -4542808 -> GuiPalette.muted();
+         case -13226454 -> GuiPalette.field();
+         case -12240588 -> GuiPalette.surfaceHover();
+         case -11911366 -> GuiPalette.track();
+         case -461067 -> GuiPalette.knob();
+         default -> color;
+      };
+      return ImGui.getColorU32i(mapped);
    }
 
    public static int withAlpha(int color, float alpha) {

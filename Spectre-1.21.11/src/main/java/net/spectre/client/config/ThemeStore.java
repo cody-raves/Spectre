@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.spectre.client.module.setting.BooleanSetting;
 import net.spectre.client.module.setting.ColorSetting;
+import net.spectre.client.module.setting.ModeSetting;
 import net.spectre.client.module.setting.NumberSetting;
 import net.spectre.client.module.setting.Setting;
 import net.fabricmc.api.EnvType;
@@ -45,7 +46,12 @@ public final class ThemeStore {
    public final BooleanSetting menuBlur = new BooleanSetting("Menu blur", true);
    public final NumberSetting uiScale = new NumberSetting("UI scale", 1.0F, 0.75F, 1.5F).step(0.05F);
    public final NumberSetting animationSpeed = new NumberSetting("Animation speed", 1.0F, 0.0F, 2.0F).step(0.1F);
+   public final BooleanSetting animations = new BooleanSetting("Animations", true);
+   public final ModeSetting theme = new ModeSetting("Theme", "Crimson Nebula", net.spectre.client.config.ClientTheme.names());
+   public final ModeSetting themeChange = new ModeSetting("Theme change animation", "Ripple", "Ripple", "Crossfade", "Wipe", "Dissolve");
    public final BooleanSetting animateLines = new BooleanSetting("Animate patterns", true);
+   public final BooleanSetting uiSounds = new BooleanSetting("UI sounds", true);
+   public final NumberSetting uiSoundVolume = new NumberSetting("UI sound volume", 1.0F, 0.0F, 1.0F).step(0.05F);
    public final BooleanSetting customMainMenu = new BooleanSetting("Custom menus", true);
    public final BooleanSetting customVanillaUi = new BooleanSetting("Custom vanilla UI", true);
    public final BooleanSetting donutNamePrivacy = new BooleanSetting("Scramble my name on Donut", true);
@@ -61,7 +67,7 @@ public final class ThemeStore {
 
    private ThemeStore() {
       List<Setting> all = new ArrayList<>(
-         List.of(this.accent, this.rounding, this.backgroundDim, this.menuBlur, this.uiScale, this.animationSpeed, this.animateLines)
+         List.of(this.accent, this.rounding, this.backgroundDim, this.menuBlur, this.uiScale, this.animationSpeed, this.animations, this.theme, this.themeChange, this.animateLines, this.uiSounds, this.uiSoundVolume)
       );
 
       for (Surface surface : this.surfaces) {

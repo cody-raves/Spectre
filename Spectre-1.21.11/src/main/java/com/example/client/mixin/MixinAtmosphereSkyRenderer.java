@@ -1,7 +1,7 @@
 package com.example.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.spectre.client.module.impl.render.AtmosphereModule;
+import net.spectre.client.module.impl.render.SpectreSkyModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Camera;
@@ -21,15 +21,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinAtmosphereSkyRenderer {
    @Inject(method="renderSun",at=@At("HEAD"),cancellable=true)
    private void spectre$spectralSun(float visibility,PoseStack pose,CallbackInfo ci){
-      var atmosphere=AtmosphereModule.get();if(atmosphere!=null&&atmosphere.renderSpectralSun(pose,visibility))ci.cancel();
+      var atmosphere=SpectreSkyModule.get();if(atmosphere!=null&&atmosphere.renderSpectralSun(pose,visibility))ci.cancel();
    }
    @Inject(method="renderMoon",at=@At("HEAD"),cancellable=true)
    private void spectre$ghostMoon(MoonPhase phase,float visibility,PoseStack pose,CallbackInfo ci){
-      var atmosphere=AtmosphereModule.get();if(atmosphere!=null&&atmosphere.renderGhostMoon(pose,visibility))ci.cancel();
+      var atmosphere=SpectreSkyModule.get();if(atmosphere!=null&&atmosphere.renderGhostMoon(pose,visibility))ci.cancel();
    }
    @Inject(method = "extractRenderState", at = @At("TAIL"))
    private void spectre$readSky(ClientLevel level, float partialTick, Camera camera, SkyRenderState state, CallbackInfo ci) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null && state.skybox == Skybox.OVERWORLD) {
          atmosphere.extract(level, partialTick, state);
       }
@@ -37,7 +37,7 @@ public abstract class MixinAtmosphereSkyRenderer {
 
    @Inject(method = "renderSkyDisc", at = @At("HEAD"), cancellable = true)
    private void spectre$dome(int color, CallbackInfo ci) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null && atmosphere.skyDisc()) {
          ci.cancel();
       }
@@ -45,7 +45,7 @@ public abstract class MixinAtmosphereSkyRenderer {
 
    @Inject(method = "renderSunriseAndSunset", at = @At("HEAD"), cancellable = true)
    private void spectre$noSunriseFan(PoseStack pose, float sunAngle, int color, CallbackInfo ci) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null && atmosphere.replacesSunrise()) {
          ci.cancel();
       }
@@ -53,7 +53,7 @@ public abstract class MixinAtmosphereSkyRenderer {
 
    @Inject(method = "renderStars", at = @At("HEAD"), cancellable = true)
    private void spectre$stars(float starBrightness, PoseStack pose, CallbackInfo ci) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null && atmosphere.stars(pose)) {
          ci.cancel();
       }
@@ -66,7 +66,7 @@ public abstract class MixinAtmosphereSkyRenderer {
    private void spectre$beforeMoon(
       PoseStack pose, float sunAngle, float moonAngle, float starAngle, MoonPhase moonPhase, float rainBrightness, float starBrightness, CallbackInfo ci
    ) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null) {
          atmosphere.beforeMoon(pose);
       }
@@ -83,7 +83,7 @@ public abstract class MixinAtmosphereSkyRenderer {
    private void spectre$afterMoon(
       PoseStack pose, float sunAngle, float moonAngle, float starAngle, MoonPhase moonPhase, float rainBrightness, float starBrightness, CallbackInfo ci
    ) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null) {
          atmosphere.afterMoon(pose);
       }
@@ -93,7 +93,7 @@ public abstract class MixinAtmosphereSkyRenderer {
    private void spectre$afterCelestials(
       PoseStack pose, float sunAngle, float moonAngle, float starAngle, MoonPhase moonPhase, float rainBrightness, float starBrightness, CallbackInfo ci
    ) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null) {
          atmosphere.afterCelestials();
       }
@@ -101,7 +101,7 @@ public abstract class MixinAtmosphereSkyRenderer {
 
    @Inject(method = "renderEndSky", at = @At("HEAD"), cancellable = true)
    private void spectre$endSky(CallbackInfo ci) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       if (atmosphere != null && atmosphere.endSky()) {
          ci.cancel();
       }

@@ -9,14 +9,14 @@ import net.fabricmc.api.Environment;
 
 @Environment(EnvType.CLIENT)
 final class HudChrome {
-   static final int TEXT_VALUE = GuiPalette.abgr(-657929);
-   static final int TEXT_NAME = GuiPalette.abgr(-1447442);
-   static final int TEXT_LABEL = GuiPalette.abgr(-6052949);
+   static int TEXT_VALUE = GuiPalette.abgr(-657929);
+   static int TEXT_NAME = GuiPalette.abgr(-1447442);
+   static int TEXT_LABEL = GuiPalette.abgr(-6052949);
    static final int WARN = GuiPalette.abgr(-47814);
    static final int BORDER = 402653183;
    static final int DIVIDER = 536870911;
    static final int TRACK = 452984831;
-   static final int CHIP_FILL = GuiPalette.abgr(-350873571);
+   static int CHIP_FILL = GuiPalette.abgr(-350873571);
    private static final int TEXT_GUARD = -1946157056;
    private static final Long2FloatOpenHashMap DIGIT_CELLS = new Long2FloatOpenHashMap();
    private static final String[] ASCII = new String[128];
@@ -32,7 +32,8 @@ final class HudChrome {
 
          dl.addRectFilled(x, y, x + w, y + h, scaleAlpha(GuiPalette.fill(surface), alpha), r);
          SurfaceBackground.draw(dl, surface, x, y, w, h, r, alpha);
-         dl.addRect(x, y, x + w, y + h, scaleAlpha(402653183, alpha), r, 0, 1.0F);
+         ThemeFx.frostSheen(dl, x, y, w, h, r, alpha);
+         dl.addRect(x, y, x + w, y + h, scaleAlpha(GuiPalette.withAlpha(GuiPalette.border(), 0.9F), alpha), r, 0, 1.0F);
       }
    }
 

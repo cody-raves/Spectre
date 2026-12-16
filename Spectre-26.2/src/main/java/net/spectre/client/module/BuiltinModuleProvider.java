@@ -72,7 +72,7 @@ import net.spectre.client.module.impl.movement.SpeedModule;
 import net.spectre.client.module.impl.movement.SpiderModule;
 import net.spectre.client.module.impl.movement.SprintModule;
 import net.spectre.client.module.impl.movement.TridentBoostModule;
-import net.spectre.client.module.impl.render.AtmosphereModule;
+import net.spectre.client.module.impl.render.SpectreSkyModule;
 import net.spectre.client.module.impl.render.BlockEntityDebugModule;
 import net.spectre.client.module.impl.render.BlockEspModule;
 import net.spectre.client.module.impl.render.BlockOverlayModule;
@@ -224,7 +224,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new TotemSpiritModule(),
          new RelicParticlesModule(),
          new MotionBlurModule(),
-         new AtmosphereModule(),
+         new SpectreSkyModule(),
          new ColorGradingModule(),
          new JumpCirclesModule(),
          new SpectralHoodModule(),

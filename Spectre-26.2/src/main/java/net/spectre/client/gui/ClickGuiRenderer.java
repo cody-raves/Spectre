@@ -125,6 +125,9 @@ public final class ClickGuiRenderer {
       0
    };
    private ClickGuiRenderer.Tab tab = ClickGuiRenderer.Tab.MODULES;
+   private ClickGuiRenderer.SettingsPage settingsPage = ClickGuiRenderer.SettingsPage.THEMES;
+   private long settingsViewAt = System.nanoTime();
+   private long closingAt = 0L;
    private final long guiOpenedAt = System.nanoTime();
    private long viewChangedAt = this.guiOpenedAt;
    private float tabIndicatorX = -1.0F;
@@ -214,7 +217,7 @@ public final class ClickGuiRenderer {
    private final Motion.Store workspaceMotion = new Motion.Store();
 
    private static int studioColor(int rgb, float alpha) {
-      return SpectreWidgets.c(((int)(Math.max(0, Math.min(1, alpha)) * 255) << 24) | rgb);
+      return GuiPalette.studioColor(rgb, alpha);
    }
 
    private void studioText(ImDrawList dl, float x, float y, String text, int rgb) {
@@ -223,14 +226,18 @@ public final class ClickGuiRenderer {
 
    private void renderWorkspaceFrame(float open, float dt) {
       float scale = Math.min(SpectreWidgets.s(1), Math.min(ImGui.getIO().getDisplaySizeX() / 1000F, ImGui.getIO().getDisplaySizeY() / 620F));
-      workspaceW = Math.min(ImGui.getIO().getDisplaySizeX() - 32F, 1320F * scale);
-      workspaceH = Math.min(ImGui.getIO().getDisplaySizeY() - 32F, 830F * scale);
+      float baseW = Math.min(ImGui.getIO().getDisplaySizeX() - 32F, 1320F * scale);
+      float baseH = Math.min(ImGui.getIO().getDisplaySizeY() - 32F, 830F * scale);
+      float openScale = GuiPalette.animationSpeed() <= 0.0F ? 1.0F : 0.95F + 0.05F * open;
+      workspaceW = baseW * openScale;
+      workspaceH = baseH * openScale;
       workspaceX = (ImGui.getIO().getDisplaySizeX() - workspaceW) / 2;
       workspaceY = (ImGui.getIO().getDisplaySizeY() - workspaceH) / 2 + 12F * (1 - open);
       ImDrawList bg = ImGui.getBackgroundDrawList();
       drawShadow(workspaceX, workspaceY, workspaceW, workspaceH, 18, 8);
       bg.addRectFilled(workspaceX, workspaceY, workspaceX + workspaceW, workspaceY + workspaceH, studioColor(0x1B120C, open), 18);
-      bg.addRect(workspaceX, workspaceY, workspaceX + workspaceW, workspaceY + workspaceH, studioColor(0x4C3B2C, open), 18, 0, 1);
+      ThemeFx.drawAmbient(bg, workspaceX, workspaceY, workspaceW, workspaceH, 18, open);
+      ThemeFx.glass(bg, workspaceX, workspaceY, workspaceW, workspaceH, 18, open);
       bg.addLine(workspaceX + 1, workspaceY + 76, workspaceX + workspaceW - 1, workspaceY + 76, studioColor(0x4C3B2C, open), 1);
       bg.addLine(workspaceX + 1, workspaceY + workspaceH - 38, workspaceX + workspaceW - 1, workspaceY + workspaceH - 38, studioColor(0x4C3B2C, open), 1);
       studioText(bg, workspaceX + 26, workspaceY + workspaceH - 25, "SPECTRE   /   YOUR WORKSPACE", 0xAA9987);
@@ -247,12 +254,12 @@ public final class ClickGuiRenderer {
       drawCategoryIcon(dl, ModuleCategory.CLIENT, x + 24, y + 25, 8, GuiPalette.accent());
       studioText(dl, x + 50, y + 9, "SPECTRE", 0x7ACDF4);
       studioText(dl, x + 50, y + 29, "MODULE CONTROL", 0xAA9987);
-      float navW = Math.min(96, (workspaceW - 250) / 5);
-      float navX = workspaceW - 24 - navW * 5 - 34;
+      float navW = Math.min(112, Math.max(76, (workspaceW - 360) / 2));
+      float navX = 196;
       ClickGuiRenderer.Tab[] tabs = ClickGuiRenderer.Tab.values();
       for (int i = 0; i < tabs.length; i++) {
          ClickGuiRenderer.Tab item = tabs[i];
-         String label = switch (item) { case MODULES -> "Modules"; case HUD -> "HUD"; case FRIENDS -> "Friends"; case THEME -> "Appearance"; case CONFIG -> "Profiles"; };
+         String label = item.label;
          ImGui.setCursorPos(navX + i * navW, 5);
          if (ImGui.invisibleButton("##studio_nav_" + item.name(), navW - 4, 42)) switchTab(item);
          float h = SpectreWidgets.animate(ImGui.getItemID(), tab == item || ImGui.isItemHovered(), 16);
@@ -265,7 +272,7 @@ public final class ClickGuiRenderer {
       dl.addRectFilled(x + navX + indicator * navW + 20, y + 48,
          x + navX + indicator * navW + navW - 24, y + 50, studioColor(0xCBDC56, open), 2);
       ImGui.setCursorPos(workspaceW - 56, 12);
-      if (ImGui.invisibleButton("##studio_close", 22, 26)) Minecraft.getInstance().gui.setScreen(null);
+      if (ImGui.invisibleButton("##studio_close", 22, 26)) this.requestClose();
       studioText(dl, x + workspaceW - 52, y + 17, "x", 0xCDC2B6);
       ImGui.end();
       ImGui.popStyleVar(2);
@@ -283,6 +290,7 @@ public final class ClickGuiRenderer {
       ImGui.begin("##studio_categories", 8511 | 128);
       ImDrawList dl = ImGui.getWindowDrawList();
       dl.addRectFilled(ImGui.getWindowPosX(), ImGui.getWindowPosY(), ImGui.getWindowPosX() + rail, ImGui.getWindowPosY() + contentH - 8, studioColor(0x231810, 1), 9);
+      ThemeFx.glass(dl, ImGui.getWindowPosX(), ImGui.getWindowPosY(), rail, contentH - 8, 9, 1);
       studioText(dl, ImGui.getWindowPosX() + 14, ImGui.getWindowPosY() + 13, "WORKSPACE", 0x7ACDF4);
       renderWorkspaceCategory(null, "All modules", 42, rail, dt);
       float rowY = 92;
@@ -388,7 +396,9 @@ public final class ClickGuiRenderer {
       float h = SpectreWidgets.animate(ImGui.getItemID(), hovered || workspaceSelected == module, 18);
       float sx = ImGui.getItemRectMinX(), sy = ImGui.getItemRectMinY();
       ImDrawList dl = ImGui.getWindowDrawList();
+      ThemeFx.hoverGlow(dl, sx, sy, w, 78, 11, h * phase);
       dl.addRectFilled(sx, sy, sx + w, sy + 78, studioColor(0x302218, phase), 11);
+      ThemeFx.frostSheen(dl, sx, sy, sx + w, sy + 78, 11, phase);
       dl.addRectFilled(sx, sy, sx + w, sy + 78, studioColor(0xCBDC56, h * 0.055F * phase), 11);
       dl.addRect(sx, sy, sx + w, sy + 78, studioColor(workspaceSelected == module ? 0xCBDC56 : 0x4C3B2C, phase), 11, 0, 1);
       if (module.isEnabled()) dl.addRectFilled(sx + 1, sy + 16, sx + 3, sy + 62, studioColor(0xCBDC56, phase), 2);
@@ -481,7 +491,12 @@ public final class ClickGuiRenderer {
       try {
          float sw = ImGui.getIO().getDisplaySizeX();
          float sh = ImGui.getIO().getDisplaySizeY();
-         float open = easeOut(elapsed(this.guiOpenedAt, 240.0F));
+         float closeT = this.closingAt == 0L ? 0.0F : easeOut(elapsed(this.closingAt, 180.0F));
+         if (closeT >= 1.0F) {
+            Minecraft.getInstance().gui.setScreen(null);
+            return;
+         }
+         float open = easeOut(elapsed(this.guiOpenedAt, 240.0F)) * (1.0F - closeT);
          float view = easeOut(elapsed(this.viewChangedAt, 260.0F));
          float alpha = Math.max(0.01F, open * view);
          ImGui.getBackgroundDrawList().addRectFilled(0.0F, 0.0F, sw, sh, SpectreWidgets.withAlpha(-16777216, theme.backgroundDim.get() * open));
@@ -493,20 +508,8 @@ public final class ClickGuiRenderer {
          this.handleShortcuts();
          this.renderWorkspaceFrame(open, dt);
          switch (this.tab) {
-            case MODULES:
-               this.renderProfessionalWorkspace(dt, alpha, view);
-               break;
-            case HUD:
-               this.renderHudStudio(dt, alpha, view);
-               break;
-            case FRIENDS:
-               this.renderFriendsCard(dt, alpha, view);
-               break;
-            case THEME:
-               this.renderThemeStudio(dt, alpha, view);
-               break;
-            case CONFIG:
-               this.renderConfigCard(dt, alpha, view);
+            case MODULES -> this.renderProfessionalWorkspace(dt, alpha, view);
+            case SETTINGS -> this.renderSettingsStudio(dt, alpha, view);
          }
 
 
@@ -514,12 +517,21 @@ public final class ClickGuiRenderer {
          this.blockLists.renderWindows();
          this.renderItemColorPaletteWindow();
          if (this.tab != Tab.MODULES) this.closeCardOnOutsideClick();
+         ThemeFx.drawOverlay(dt);
       } finally {
          if (moduleFontPushed) {
             ImGui.popFont();
          }
 
          removeTheme();
+      }
+   }
+
+   private void requestClose() {
+      if (this.closingAt == 0L && GuiPalette.animationSpeed() > 0.0F) {
+         this.closingAt = System.nanoTime();
+      } else {
+         Minecraft.getInstance().gui.setScreen(null);
       }
    }
 
@@ -536,9 +548,84 @@ public final class ClickGuiRenderer {
          this.viewChangedAt = System.nanoTime();
          this.pendingConfirm = null;
          this.profileList.disarm();
-         if (next == ClickGuiRenderer.Tab.CONFIG) {
+         if (next == ClickGuiRenderer.Tab.SETTINGS) {
             ConfigProfiles.getInstance().refresh();
          }
+      }
+   }
+
+   private void openSettings(ClickGuiRenderer.SettingsPage page) {
+      if (this.tab != ClickGuiRenderer.Tab.SETTINGS) {
+         this.closeSettings();
+         this.tab = ClickGuiRenderer.Tab.SETTINGS;
+         this.viewChangedAt = System.nanoTime();
+         this.pendingConfirm = null;
+         this.profileList.disarm();
+      }
+      if (this.settingsPage != page) {
+         this.settingsPage = page;
+         this.settingsViewAt = System.nanoTime();
+      }
+      if (page == ClickGuiRenderer.SettingsPage.CONFIG) {
+         ConfigProfiles.getInstance().refresh();
+      }
+   }
+
+   private void renderSettingsStudio(float dt, float alpha, float view) {
+      float rail = Math.min(196.0F, workspaceW * 0.18F);
+      float contentH = workspaceH - 114.0F;
+      ImGui.setNextWindowPos(workspaceX + 12.0F, workspaceY + 86.0F, 1);
+      ImGui.setNextWindowSize(rail, contentH - 8.0F, 1);
+      ImGui.pushStyleVar(2, 0.0F, 0.0F);
+      ImGui.begin("##settings_sidebar", 8511 | 128);
+      ImDrawList dl = ImGui.getWindowDrawList();
+      float px = ImGui.getWindowPosX();
+      float py = ImGui.getWindowPosY();
+      dl.addRectFilled(px, py, px + rail, py + contentH - 8.0F, studioColor(0x231810, 1), 9);
+      ThemeFx.glass(dl, px, py, rail, contentH - 8.0F, 9, 1);
+      studioText(dl, px + 14.0F, py + 13.0F, "SETTINGS", 0x7ACDF4);
+      float rowY = 48.0F;
+      for (ClickGuiRenderer.SettingsPage page : ClickGuiRenderer.SettingsPage.values()) {
+         String label = switch (page) {
+            case THEMES -> "Themes";
+            case HUD -> "HUD Editor";
+            case FRIENDS -> "Friends";
+            case CONFIG -> "Configs";
+         };
+         ImGui.setCursorPos(8.0F, rowY);
+         if (ImGui.invisibleButton("##settings_page_" + page.name(), rail - 16.0F, 40.0F)) {
+            if (this.settingsPage != page) {
+               this.settingsPage = page;
+               this.settingsViewAt = System.nanoTime();
+               this.colorPickerOpen.set(false);
+               this.activeColorSetting = null;
+               this.activeColorModule = null;
+               if (page == ClickGuiRenderer.SettingsPage.CONFIG) {
+                  ConfigProfiles.getInstance().refresh();
+               }
+               if (page == ClickGuiRenderer.SettingsPage.HUD) {
+                  this.focusHudInspector = true;
+               }
+            }
+         }
+         boolean chosen = this.settingsPage == page;
+         float hover = SpectreWidgets.animate(ImGui.getItemID(), chosen || ImGui.isItemHovered(), 16.0F);
+         float rx = ImGui.getItemRectMinX();
+         float ry = ImGui.getItemRectMinY();
+         dl.addRectFilled(rx, ry, rx + rail - 16.0F, ry + 40.0F, studioColor(0xCBDC56, hover * 0.10F), 8);
+         if (chosen) {
+            dl.addRectFilled(rx, ry + 9.0F, rx + 3.0F, ry + 31.0F, studioColor(0xCBDC56, 1), 2);
+         }
+         studioText(dl, rx + 18.0F, ry + 13.0F, label, chosen ? 0xE7EEF0 : 0xCDC2B6);
+         rowY += 46.0F;
+      }
+      ImGui.end();
+      ImGui.popStyleVar();
+      switch (this.settingsPage) {
+         case THEMES -> this.renderThemeStudio(dt, alpha, view, rail);
+         case HUD -> this.renderHudStudio(dt, alpha, view);
+         case FRIENDS -> this.renderFriendsCard(dt, alpha, view);
+         case CONFIG -> this.renderConfigCard(dt, alpha, view);
       }
    }
 
@@ -1884,9 +1971,9 @@ public final class ClickGuiRenderer {
       this.configMessageAt = System.nanoTime();
    }
 
-   private void renderThemeStudio(float dt, float alpha, float view) {
+   private void renderThemeStudio(float dt, float alpha, float view, float rail) {
       ThemeStore theme = ThemeStore.get();
-      this.renderAppearancePreview(theme);
+      this.renderAppearancePreview(theme, rail);
       this.renderInspector(theme, dt, alpha);
    }
 
@@ -1895,15 +1982,16 @@ public final class ClickGuiRenderer {
    }
 
    /** A single non-interactive sample, contained in the workspace, never live modules. */
-   private void renderAppearancePreview(ThemeStore theme) {
-      float w = workspaceW - appearanceInspectorWidth() - 48, h = workspaceH - 114;
+   private void renderAppearancePreview(ThemeStore theme, float rail) {
+      float w = Math.max(160.0F, workspaceW - rail - appearanceInspectorWidth() - 52.0F), h = workspaceH - 114;
       float pad = SpectreWidgets.s(20);
-      ImGui.setNextWindowPos(workspaceX + 16, workspaceY + 88, 1);
+      ImGui.setNextWindowPos(workspaceX + rail + 20.0F, workspaceY + 88, 1);
       ImGui.setNextWindowSize(w, h, 1);
       ImGui.begin("##appearance_preview", 8511 | ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoSavedSettings);
       ImDrawList dl = ImGui.getWindowDrawList();
       float x = ImGui.getWindowPosX(), y = ImGui.getWindowPosY();
-      dl.addRectFilled(x, y, x + w, y + h, GuiPalette.abgr(0xFF101823), 12);
+      dl.addRectFilled(x, y, x + w, y + h, GuiPalette.cardBg(), 12);
+      ThemeFx.glass(dl, x, y, x + w, y + h, 12, 1);
       ImGui.setCursorPos(pad, pad);
       ImGui.textUnformatted("Appearance preview");
       ImGui.setCursorPos(pad, pad + SpectreWidgets.s(30));
@@ -1951,7 +2039,7 @@ public final class ClickGuiRenderer {
       ImGui.pushStyleVar(2, 0.0F, 0.0F);
       ImGui.pushStyleVar(14, 0.0F, 0.0F);
       ImGui.pushStyleVar(3, cardRounding());
-      ImGui.pushStyleColor(2, GuiPalette.abgr(0xFF101823));
+      ImGui.pushStyleColor(2, GuiPalette.cardBg());
       int flags = 59 | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoSavedSettings;
       if (ImGui.begin("##theme_inspector", flags)) {
          float x = ImGui.getWindowPosX();
@@ -2035,16 +2123,76 @@ public final class ClickGuiRenderer {
    }
 
    private void renderGlobalOptions(ThemeStore theme, float pad, float contentW) {
-      this.sectionLabel("Presets", pad);
+      this.sectionLabel("Themes", pad);
+      this.renderThemePicker(theme, pad, contentW);
+      this.sectionLabel("Theme change animation", pad);
+      this.settingRows(pad, contentW, theme.themeChange);
+      this.sectionLabel("Animations", pad);
+      this.settingRows(pad, contentW, theme.animations, theme.animationSpeed);
+      this.sectionLabel("Legacy presets", pad);
       this.renderPresetRow(theme, pad, contentW);
       this.sectionLabel("Colors", pad);
       this.settingRows(pad, contentW, theme.accent);
       this.sectionLabel("Layout", pad);
       this.settingRows(pad, contentW, theme.rounding, theme.backgroundDim, theme.menuBlur);
       this.sectionLabel("Interface", pad);
-      this.settingRows(pad, contentW, theme.uiScale, theme.animationSpeed, theme.animateLines, theme.customMainMenu, theme.customVanillaUi, theme.donutNamePrivacy);
+      this.settingRows(pad, contentW, theme.uiScale, theme.animateLines, theme.customMainMenu, theme.customVanillaUi, theme.donutNamePrivacy);
       this.sectionLabel("Share", pad);
       this.renderThemeActions(theme, pad, contentW);
+   }
+
+   private void renderThemePicker(ThemeStore theme, float pad, float contentW) {
+      net.spectre.client.config.ClientTheme[] themes = net.spectre.client.config.ClientTheme.values();
+      int cols = contentW >= 260.0F ? 2 : 1;
+      float gap = SpectreWidgets.s(8.0F);
+      float tileW = (contentW - gap * (cols - 1)) / cols;
+      float tileH = SpectreWidgets.s(56.0F);
+      float startY = ImGui.getCursorPosY() + SpectreWidgets.s(4.0F);
+      ImDrawList dl = ImGui.getWindowDrawList();
+      ImFont small = ImGuiManager.getInstance().smallFont();
+      boolean pushed = pushFont(small);
+      String current = theme.theme.get();
+      try {
+         for (int i = 0; i < themes.length; i++) {
+            net.spectre.client.config.ClientTheme t = themes[i];
+            ImGui.setCursorPos(pad + (i % cols) * (tileW + gap), startY + (i / cols) * (tileH + gap));
+            float sx = ImGui.getCursorScreenPosX();
+            float sy = ImGui.getCursorScreenPosY();
+            if (ImGui.invisibleButton("##themepick_" + t.name(), tileW, tileH)) {
+               if (!t.displayName.equals(theme.theme.get())) {
+                  theme.theme.set(t.displayName);
+                  theme.save();
+               }
+            }
+
+            boolean selected = t.displayName.equals(current);
+            float hover = SpectreWidgets.animate(ImGui.getItemID(), ImGui.isItemHovered() || selected, 16.0F);
+            int bg = GuiPalette.abgr(0xE6000000 | t.panel);
+            dl.addRectFilled(sx, sy, sx + tileW, sy + tileH, bg, SpectreWidgets.s(9.0F));
+            int sheen = GuiPalette.abgr(Math.round((t.light ? 0.4F : 0.1F) * 255.0F) << 24 | 0xFFFFFF);
+            dl.addRectFilledMultiColor(sx + 1.0F, sy + 1.0F, sx + tileW - 1.0F, sy + tileH * 0.55F, sheen, sheen, sheen & 0x00FFFFFF, sheen & 0x00FFFFFF);
+            float stripY = sy + tileH - SpectreWidgets.s(10.0F);
+            float stripX0 = sx + SpectreWidgets.s(9.0F);
+            float stripX1 = sx + tileW - SpectreWidgets.s(9.0F);
+            int a1 = GuiPalette.abgr(0xFF000000 | t.accent);
+            int a2 = GuiPalette.abgr(0xFF000000 | t.accent2);
+            dl.addRectFilledMultiColor(stripX0, stripY, stripX1, stripY + SpectreWidgets.s(4.0F), a1, a2, a2, a1);
+            int textCol = GuiPalette.abgr(0xFF000000 | t.text);
+            SpectreWidgets.text(dl, small, sx + SpectreWidgets.s(10.0F), sy + SpectreWidgets.s(11.0F), textCol,
+               SpectreWidgets.ellipsize(small, t.displayName, tileW - SpectreWidgets.s(30.0F)), !t.light);
+            int borderCol = selected ? GuiPalette.accent() : GuiPalette.withAlpha(GuiPalette.abgr(0xFF000000 | t.border), 0.55F + 0.35F * hover);
+            dl.addRect(sx + 0.5F, sy + 0.5F, sx + tileW - 0.5F, sy + tileH - 0.5F, borderCol, SpectreWidgets.s(9.0F), 0,
+               selected ? SpectreWidgets.s(1.8F) : SpectreWidgets.s(1.0F));
+            if (selected) {
+               dl.addCircleFilled(sx + tileW - SpectreWidgets.s(13.0F), sy + SpectreWidgets.s(14.0F), SpectreWidgets.s(3.2F), a2, 16);
+            }
+         }
+      } finally {
+         if (pushed) {
+            ImGui.popFont();
+         }
+      }
+      ImGui.setCursorPos(0.0F, startY + ((themes.length + cols - 1) / cols) * (tileH + gap) + SpectreWidgets.s(4.0F));
    }
 
    private void renderSurfaceOptions(Surface surface, float pad, float contentW) {
@@ -2419,7 +2567,7 @@ public final class ClickGuiRenderer {
 
    public void onFilesDropped(List<Path> paths) {
       if (!paths.isEmpty()) {
-         if (this.tab == ClickGuiRenderer.Tab.CONFIG) {
+         if (this.tab == ClickGuiRenderer.Tab.SETTINGS && this.settingsPage == ClickGuiRenderer.SettingsPage.CONFIG) {
             for (Path path : paths) {
                if (path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".json")) {
                   this.importProfile(path);
@@ -2430,10 +2578,10 @@ public final class ClickGuiRenderer {
 
          for (Path pathx : paths) {
             if (ThemeImages.isImage(pathx)) {
-               if (this.tab == ClickGuiRenderer.Tab.HUD) {
+               if (this.isSettingsPage(ClickGuiRenderer.SettingsPage.HUD)) {
                   this.importHudHeaderImage(pathx);
                } else {
-                  this.switchTab(ClickGuiRenderer.Tab.THEME);
+                  this.openSettings(ClickGuiRenderer.SettingsPage.THEMES);
                   this.importHeaderImage(pathx);
                }
 
@@ -2441,10 +2589,10 @@ public final class ClickGuiRenderer {
             }
          }
 
-         if (this.tab == ClickGuiRenderer.Tab.HUD) {
+         if (this.isSettingsPage(ClickGuiRenderer.SettingsPage.HUD)) {
             this.showHudMessage("Only PNG, JPG and GIF images can be used", true);
          } else {
-            this.switchTab(ClickGuiRenderer.Tab.THEME);
+            this.openSettings(ClickGuiRenderer.SettingsPage.THEMES);
             this.showThemeMessage("Only PNG, JPG and GIF images can be used", true);
          }
       }
@@ -2482,7 +2630,7 @@ public final class ClickGuiRenderer {
    private void deleteImage(String name) {
       boolean deleted = ThemeImages.get().delete(name);
       String message = deleted ? "Deleted " + name : "Couldn't delete " + name;
-      if (this.tab == ClickGuiRenderer.Tab.HUD) {
+      if (this.isSettingsPage(ClickGuiRenderer.SettingsPage.HUD)) {
          this.showHudMessage(message, !deleted);
       } else {
          this.showThemeMessage(message, !deleted);
@@ -2583,6 +2731,9 @@ public final class ClickGuiRenderer {
          return true;
       } else if (this.settingsModule != null) {
          this.closeSettings();
+         return true;
+      } else if (this.closingAt == 0L && GuiPalette.animationSpeed() > 0.0F) {
+         this.closingAt = System.nanoTime();
          return true;
       } else {
          return false;
@@ -3086,7 +3237,7 @@ public final class ClickGuiRenderer {
    }
 
    private void renderColorPickerWindow() {
-      if (this.tab == Tab.THEME && this.activeColorModule == null) return;
+      if (this.isSettingsPage(ClickGuiRenderer.SettingsPage.THEMES) && this.activeColorModule == null) return;
       if (this.activeColorSetting != null) {
          if (!this.colorPickerOpen.get()) {
             this.activeColorSetting = null;
@@ -3424,7 +3575,7 @@ public final class ClickGuiRenderer {
    }
 
    private void renderResetAffordance(Setting setting, float pad, float contentW, float startY, float rowH) {
-      if (this.tab != ClickGuiRenderer.Tab.THEME) {
+      if (!this.isSettingsPage(ClickGuiRenderer.SettingsPage.THEMES)) {
          boolean modified = !setting.isDefault();
          float wx = ImGui.getWindowPosX();
          float wy = ImGui.getWindowPosY() - ImGui.getScrollY();
@@ -3522,13 +3673,22 @@ public final class ClickGuiRenderer {
    private record CategoryPanel(ModuleCategory category, String id, String rowsId) {
    }
 
+   private boolean isSettingsPage(ClickGuiRenderer.SettingsPage page) {
+      return this.tab == ClickGuiRenderer.Tab.SETTINGS && this.settingsPage == page;
+   }
+
+   @Environment(EnvType.CLIENT)
+   private static enum SettingsPage {
+      THEMES,
+      HUD,
+      FRIENDS,
+      CONFIG
+   }
+
    @Environment(EnvType.CLIENT)
    private static enum Tab {
       MODULES("Modules"),
-      HUD("HUD"),
-      FRIENDS("Friends"),
-      THEME("Theme"),
-      CONFIG("Config");
+      SETTINGS("Settings");
 
       final String label;
 

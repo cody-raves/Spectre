@@ -131,6 +131,8 @@ public final class ToggleToasts {
    }
 
    private static void step(float dt) {
+      float speed = GuiPalette.animations() ? Math.max(0.05F, GuiPalette.animationSpeed()) : 50.0F;
+      dt *= speed;
       for (int i = TOASTS.size() - 1; i >= 0; i--) {
          ToggleToasts.Toast toast = TOASTS.get(i);
          if (toast.leaving) {
@@ -207,6 +209,16 @@ public final class ToggleToasts {
 
             if (clip) {
                dl.popClipRect();
+            }
+
+            if (toast.shown >= 1.0F && !toast.leaving && toast.hold > 0.0F && cardH >= k.h() - 1.0F) {
+               float frac = Math.max(0.0F, Math.min(1.0F, toast.hold / 2.0F));
+               float bh = Math.max(1.5F, 2.0F * s);
+               float bx0 = x + 6.0F * s;
+               float bx1 = x + w - 6.0F * s;
+               float by1 = toast.bottom - 1.0F * s;
+               dl.addRectFilled(bx0, by1 - bh, bx1, by1, HudChrome.scaleAlpha(GuiPalette.withAlpha(GuiPalette.accent(), 0.18F), a), bh * 0.5F);
+               dl.addRectFilled(bx0, by1 - bh, bx0 + (bx1 - bx0) * frac, by1, HudChrome.scaleAlpha(k.accent(), a * 0.9F), bh * 0.5F);
             }
          }
       }

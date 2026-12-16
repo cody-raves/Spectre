@@ -1,6 +1,6 @@
 package com.example.client.mixin;
 
-import net.spectre.client.module.impl.render.AtmosphereModule;
+import net.spectre.client.module.impl.render.SpectreSkyModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Camera;
@@ -26,7 +26,7 @@ public abstract class MixinAtmosphereFogRenderer {
       }
       if (camera.getFluidInCamera() == FogType.NONE && !(darkness > 0.0F)) {
          if (!(camera.entity() instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS)))) {
-            AtmosphereModule atmosphere = AtmosphereModule.get();
+            SpectreSkyModule atmosphere = SpectreSkyModule.get();
             if (atmosphere != null) {
                atmosphere.fog(camera, level, color);
             }

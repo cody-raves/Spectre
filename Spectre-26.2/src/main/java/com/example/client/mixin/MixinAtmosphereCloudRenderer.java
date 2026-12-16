@@ -1,6 +1,6 @@
 package com.example.client.mixin;
 
-import net.spectre.client.module.impl.render.AtmosphereModule;
+import net.spectre.client.module.impl.render.SpectreSkyModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.CloudRenderer;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class MixinAtmosphereCloudRenderer {
    @ModifyVariable(method = "render", at = @At("HEAD"), argsOnly = true, ordinal = 0)
    private int spectre$cloudColour(int color) {
-      AtmosphereModule atmosphere = AtmosphereModule.get();
+      SpectreSkyModule atmosphere = SpectreSkyModule.get();
       return atmosphere != null ? atmosphere.clouds(color) : color;
    }
 }

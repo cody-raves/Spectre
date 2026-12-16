@@ -114,6 +114,10 @@ public final class HudRenderer {
    private int infoFps = -1;
    private int infoPing = -1;
    private List<HudRenderer.InfoItem> infoItems = List.of();
+   private final Map<String, Float> infoCounts = new HashMap<>();
+   private final Map<String, Long> infoCountAt = new HashMap<>();
+   private float spotifyShownProgress;
+   private boolean spotifyProgressInit;
    private static final float ROWS_RADIUS = 6.0F;
    private static final int ROWS_SHADOW_LAYERS = 3;
    private static final int ROWS_TEXT = -1;
@@ -829,8 +833,7 @@ public final class HudRenderer {
             float ex = Math.round(cx);
             float ey = Math.round(y + (h - emblem.height()) * 0.5F);
             if(this.hudModule.mascot())HudEmblem.draw(dl, ex, ey, emblem.height(), a);
-            HudChrome.text(dl, t.label(), t.labelPx(), ex + emblem.width() + 6.0F * s, labelTop,
-               HudChrome.scaleAlpha(this.hudAccent(), a), "SPECTRE", guard);
+            drawGradientWatermark(dl, t.label(), t.labelPx(), ex + emblem.width() + 6.0F * s, labelTop, "SPECTRE", a, guard);
             cx += plan.emblemW();
             HudChrome.divider(dl, cx + 10.0F * s, y + h * 0.5F, 12.0F * s, a);
             cx += 10.0F * s * 2.0F + 1.0F;
@@ -842,7 +845,9 @@ public final class HudRenderer {
             HudRenderer.Segment seg = segments.get(i);
             HudRenderer.InfoItem item = seg.item();
             float vx = item.unit() != null ? cx + seg.slotW() - seg.contentW() : cx;
-            HudChrome.tabular(dl, t.value(), t.valuePx(), vx, valueTop, HudChrome.scaleAlpha(HudChrome.TEXT_VALUE, a), item.value(), guard);
+            String shownValue = this.animatedInfoValue(item);
+            float valueX = item.unit() != null ? vx + seg.valueW() - HudChrome.tabularWidth(t.value(), t.valuePx(), shownValue) : vx;
+            HudChrome.tabular(dl, t.value(), t.valuePx(), valueX, valueTop, HudChrome.scaleAlpha(HudChrome.TEXT_VALUE, a), shownValue, guard);
             vx += seg.valueW();
             if (item.dim() != null) {
                HudChrome.tabular(dl, t.value(), t.valuePx(), vx, valueTop, HudChrome.scaleAlpha(HudChrome.TEXT_LABEL, a), item.dim(), guard);
@@ -859,6 +864,52 @@ public final class HudRenderer {
                cx += 10.0F * s * 2.0F + 1.0F;
             }
          }
+      }
+   }
+
+   private String animatedInfoValue(HudRenderer.InfoItem item) {
+      if (item.unit() == null || !GuiPalette.animations() || GuiPalette.animationSpeed() <= 0.0F) {
+         return item.value();
+      }
+      float target;
+      try {
+         target = Float.parseFloat(item.value());
+      } catch (RuntimeException ignored) {
+         return item.value();
+      }
+      long now = System.nanoTime();
+      float cur = this.infoCounts.getOrDefault(item.slot(), target);
+      long last = this.infoCountAt.getOrDefault(item.slot(), now);
+      float dt = Math.min(0.1F, (now - last) / 1.0E9F);
+      float k = 1.0F - (float)Math.exp(-10.0F * dt * Math.max(0.1F, GuiPalette.animationSpeed()));
+      cur += (target - cur) * k;
+      if (Math.abs(cur - target) < 0.05F) {
+         cur = target;
+      }
+      this.infoCounts.put(item.slot(), cur);
+      this.infoCountAt.put(item.slot(), now);
+      return cur == target ? item.value() : number(Math.round(cur));
+   }
+
+   private static void drawGradientWatermark(ImDrawList dl, ImFont font, int px, float x, float y, String text, float a, boolean guard) {
+      if (!GuiPalette.animations() || GuiPalette.animationSpeed() <= 0.0F) {
+         HudChrome.text(dl, font, px, x, y, HudChrome.scaleAlpha(GuiPalette.accent(), a), text, guard);
+         return;
+      }
+      int c1 = GuiPalette.accent();
+      int c2 = GuiPalette.accent2();
+      float time = (float)(System.nanoTime() / 1.0E9) * 0.6F * Math.max(0.1F, GuiPalette.animationSpeed());
+      float cx = x;
+      for (int i = 0; i < text.length(); i++) {
+         String ch = String.valueOf(text.charAt(i));
+         float phase = (i * 0.14F - time) % 1.0F;
+         if (phase < 0.0F) {
+            phase += 1.0F;
+         }
+         float tri = 1.0F - Math.abs(phase * 2.0F - 1.0F);
+         int color = SpectreTheme.lerpColor(c1, c2, tri);
+         HudChrome.text(dl, font, px, cx, y, HudChrome.scaleAlpha(color, a), ch, guard);
+         cx += HudChrome.width(font, px, ch);
       }
    }
 
@@ -2231,6 +2282,18 @@ public final class HudRenderer {
          elapsed = formatSeconds(elapsedSeconds);
          remaining = "−" + formatSeconds(Math.max(0L, totalSeconds - elapsedSeconds));
          progress = clamp01((float)position / (float)track.durationMs());
+         if (!this.spotifyProgressInit) {
+            this.spotifyShownProgress = progress;
+            this.spotifyProgressInit = true;
+         } else {
+            float pk = GuiPalette.animations() && GuiPalette.animationSpeed() > 0.0F
+               ? 1.0F - (float)Math.exp(-9.0F * dt * Math.max(0.1F, GuiPalette.animationSpeed())) : 1.0F;
+            this.spotifyShownProgress += (progress - this.spotifyShownProgress) * pk;
+            if (Math.abs(progress - this.spotifyShownProgress) < 0.001F) {
+               this.spotifyShownProgress = progress;
+            }
+         }
+         progress = this.spotifyShownProgress;
       }
 
       float titleW = HudChrome.width(t.text(), t.textPx(), title);

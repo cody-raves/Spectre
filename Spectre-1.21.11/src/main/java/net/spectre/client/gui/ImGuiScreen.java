@@ -31,6 +31,7 @@ public final class ImGuiScreen extends Screen {
    @Override
    public void removed() {
       super.removed();
+      UiSounds.onGuiClosed();
       this.clickGui.handleEscape();
       ImGuiManager.getInstance().deactivate();
       ModuleConfigStore.getInstance().save();

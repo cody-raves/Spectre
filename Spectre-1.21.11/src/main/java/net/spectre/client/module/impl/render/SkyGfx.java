@@ -6,6 +6,7 @@ import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.RenderPipeline.Builder;
+import com.mojang.blaze3d.shaders.UniformType;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.RenderSystem.AutoStorageIndexBuffer;
@@ -14,7 +15,6 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.PrimitiveTopology;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import net.fabricmc.api.EnvType;
@@ -28,7 +28,7 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 @Environment(EnvType.CLIENT)
-final class SkyMesh {
+final class SkyGfx {
    static final RenderPipeline GLOW = pipeline("sky_glow", BlendFunction.LIGHTNING);
    static final RenderPipeline PAINT = pipeline("sky_paint", null);
    private static final int VERTEX_SIZE = DefaultVertexFormat.POSITION_COLOR.getVertexSize();
@@ -40,22 +40,22 @@ final class SkyMesh {
    private int indexCount;
    private boolean built;
 
-   SkyMesh(String label, RenderPipeline pipeline, int maxQuads) {
+   SkyGfx(String label, RenderPipeline pipeline, int maxQuads) {
       this.label = label;
       this.pipeline = pipeline;
       this.maxQuads = maxQuads;
    }
 
    private static RenderPipeline pipeline(String name, BlendFunction blend) {
-      Builder builder = RenderPipeline.builder().withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.MATRICES_PROJECTION)
+      Builder builder = RenderPipeline.builder().withUniform("Projection", UniformType.UNIFORM_BUFFER)
          .withLocation(Identifier.fromNamespaceAndPath("spectre", "pipeline/" + name))
          .withVertexShader("core/position_color")
          .withFragmentShader("core/position_color")
          
          .withCull(false)
-         .withDepthStencilState(new com.mojang.blaze3d.pipeline.DepthStencilState(com.mojang.blaze3d.platform.CompareOp.ALWAYS_PASS,false))
-         .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR).withPrimitiveTopology(PrimitiveTopology.QUADS);
-      return (blend == null ? builder.withColorTargetState(com.mojang.blaze3d.pipeline.ColorTargetState.DEFAULT) : builder.withColorTargetState(new com.mojang.blaze3d.pipeline.ColorTargetState(blend))).build();
+         .withDepthTestFunction(com.mojang.blaze3d.platform.DepthTestFunction.NO_DEPTH_TEST)
+         .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS);
+      return (blend == null ? builder.withoutBlend() : builder.withBlend(blend)).build();
    }
 
    BufferBuilder begin() {
@@ -63,7 +63,7 @@ final class SkyMesh {
          this.bytes = new ByteBufferBuilder(this.maxQuads * 4 * VERTEX_SIZE);
       }
 
-      return new BufferBuilder(this.bytes, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+      return new BufferBuilder(this.bytes, com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
    }
 
    void upload(BufferBuilder builder) {
@@ -90,7 +90,7 @@ final class SkyMesh {
 
    void draw(PoseStack pose, float alpha) {
       if (this.indexCount != 0 && !(alpha <= 0.002F)) {
-         AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+         AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS);
          Matrix4fStack modelView = RenderSystem.getModelViewStack();
          modelView.pushMatrix();
 
@@ -98,18 +98,19 @@ final class SkyMesh {
             modelView.mul(pose.last().pose());
             GpuBufferSlice transforms = RenderSystem.getDynamicUniforms()
                .writeTransform(modelView, new Vector4f(1.0F, 1.0F, 1.0F, alpha), new Vector3f(), new Matrix4f());
-            RenderTarget target = ((com.example.client.mixin.AccessorSkyRenderer)Minecraft.getInstance().levelRenderer.skyRenderer()).spectre$renderTarget();
+            // 1.21.11 has no separate sky target: the sky draws into the main target.
+            RenderTarget target = Minecraft.getInstance().getMainRenderTarget();
 
             try (RenderPass pass = RenderSystem.getDevice()
                   .createCommandEncoder()
-                  .createRenderPass(() -> this.label, target.getColorTextureView(), java.util.Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
+                  .createRenderPass(() -> this.label, target.getColorTextureView(), java.util.OptionalInt.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
                pass.setPipeline(this.pipeline);
                RenderSystem.bindDefaultUniforms(pass);
                pass.setUniform("DynamicTransforms", transforms);
-               pass.setVertexBuffer(0, this.buffer.slice());
+               pass.setVertexBuffer(0, this.buffer);
                pass.setIndexBuffer(indices.getBuffer(this.indexCount), indices.type());
                // 26.2: index count, instance count, first index, base vertex, first instance.
-               pass.drawIndexed(this.indexCount, 1, 0, 0, 0);
+               pass.drawIndexed(this.indexCount, 1, 0, 0);
             }
          } finally {
             modelView.popMatrix();
