@@ -1,5 +1,6 @@
 package com.example.client.mixin;
 
+import net.spectre.client.module.impl.raven.RavenUtilityEngine;
 import net.spectre.client.util.pvp.ServerRotation;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -18,7 +19,8 @@ public abstract class MixinMovementCorrectionKeyboardInput {
    @Inject(method = "tick", at = @At("TAIL"))
    private void spectre$correctForServerRotation(CallbackInfo ci) {
       ClientInput input = (ClientInput)(Object)this;
-      Input corrected = ServerRotation.correctInput(input.keyPresses);
+      Input keys = input.keyPresses == null ? null : RavenUtilityEngine.transformInput(input.keyPresses);
+      Input corrected = ServerRotation.correctInput(keys == null ? input.keyPresses : keys);
       if (corrected != input.keyPresses) {
          input.keyPresses = corrected;
          ((AccessorMovementClientInput)input)

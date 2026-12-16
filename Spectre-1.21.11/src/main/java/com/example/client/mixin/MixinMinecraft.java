@@ -5,6 +5,7 @@ import net.spectre.client.event.EventBus;
 import net.spectre.client.event.impl.TickEvent;
 import net.spectre.client.gui.SpectreTitleScreen;
 import net.spectre.client.module.impl.misc.AutoEatModule;
+import net.spectre.client.module.impl.raven.RavenUtilityEngine;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.SharedConstants;
@@ -42,6 +43,13 @@ public abstract class MixinMinecraft {
    @Inject(method = "tick", at = @At("RETURN"))
    private void spectre$onTickEnd(CallbackInfo ci) {
       TickEvent.dispatchPost();
+   }
+
+   @Inject(method = "startAttack", at = @At("HEAD"))
+   private void spectre$ravenAutoClicker(CallbackInfoReturnable<Boolean> cir) {
+      if (RavenUtilityEngine.consumeGeneratedAttack()) {
+         ((Minecraft)(Object)this).missTime = 0;
+      }
    }
 
    @ModifyExpressionValue(

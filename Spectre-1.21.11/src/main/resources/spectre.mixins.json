@@ -85,6 +85,7 @@
     "MixinJumpCirclesLevelRenderer",
     "MixinJumpCirclesLivingEntity",
     "MixinKeyboardHandler",
+    "MixinKeyMapping",
     "MixinLevelRenderer",
     "MixinLightTexture",
     "MixinLiquidBlockRenderer",

@@ -128,6 +128,7 @@ import net.spectre.client.module.impl.raven.RavenOtherModules;
 import net.spectre.client.module.impl.raven.RavenPlayerModules;
 import net.spectre.client.module.impl.raven.RavenRenderModules;
 import net.spectre.client.module.impl.raven.RavenWorldModules;
+import net.spectre.client.module.impl.raven.RavenUtilityModules;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 
@@ -271,6 +272,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
       modules.addAll(RavenOtherModules.create());
       modules.addAll(RavenClientModules.create());
       modules.addAll(RavenHotkeyModules.create());
+      modules.addAll(RavenUtilityModules.create());
       return modules;
    }
 }
