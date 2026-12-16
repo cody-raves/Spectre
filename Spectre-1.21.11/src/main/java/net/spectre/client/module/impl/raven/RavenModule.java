@@ -38,6 +38,10 @@ public class RavenModule extends ClientModule {
       super(id, name, "Raven port: " + description, category);
    }
 
+   public RavenModule(String id, String name, String description, ModuleCategory category, boolean rawDescription) {
+      super(id, name, rawDescription ? description : "Raven port: " + description, category);
+   }
+
    public RavenModule persistent(boolean value) {
       this.persistent = value;
       return this;

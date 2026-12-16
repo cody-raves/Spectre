@@ -28,7 +28,7 @@ public final class ModuleCategory {
    public static final ModuleCategory RAVEN_OTHER = register("RAVEN_OTHER", "Raven Other", ModuleCategory.Icon.GRID);
    public static final ModuleCategory RAVEN_CLIENT = register("RAVEN_CLIENT", "Raven Client", ModuleCategory.Icon.GHOST);
    public static final ModuleCategory RAVEN_HOTKEY = register("RAVEN_HOTKEY", "Raven Hotkey", ModuleCategory.Icon.ANKH);
-   public static final ModuleCategory RAVEN_UTILITY = register("RAVEN_UTILITY", "Raven Utility", ModuleCategory.Icon.ANKH);
+   public static final ModuleCategory UTILITY_X = register("UTILITY_X", "Utility X", ModuleCategory.Icon.ANKH);
    private final String id;
    private final String displayName;
    private final ModuleCategory.Icon icon;

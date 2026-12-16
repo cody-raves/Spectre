@@ -15,7 +15,7 @@ public final class RavenUtilityModules {
    }
 
    private static RavenModule m(String id, String name, String description) {
-      return new RavenModule("raven-ux-" + id, "Raven " + name, description, ModuleCategory.RAVEN_UTILITY);
+      return new RavenModule("utilityx-" + id, "Utility X " + name, description, ModuleCategory.UTILITY_X, true);
    }
 
    public static java.util.List<ClientModule> create() {
