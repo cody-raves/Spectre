@@ -58,8 +58,8 @@ public final class BlockOverlayModule extends ClientModule {
    private static final double GLOW_LIFT = 0.002;
    private final ModeSetting style = this.addSetting("style", new ModeSetting("Style", "Both", "Both", "Outline", "Fill"));
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color Mode", "Gradient", "Gradient", "Solid", "Rainbow"));
-   private final ColorSetting color = this.addSetting("color", new ColorSetting("Color", -871878));
-   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -6480));
+   private final ColorSetting color = this.addSetting("color", new ColorSetting("Color", -5740809));
+   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -5740809));
    private final BooleanSetting flow = this.addSetting("flow", new BooleanSetting("Flow", true));
    private final NumberSetting fillOpacity = this.addSetting("fill-opacity", new NumberSetting("Fill Opacity", 20.0F, 2.0F, 60.0F).step(1.0F));
    private final NumberSetting width = this.addSetting("width", new NumberSetting("Width", 2.0F, 1.0F, 5.0F).step(0.5F));

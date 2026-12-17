@@ -85,8 +85,8 @@ public final class FloatingRelicsModule extends ClientModule {
    private final NumberSetting drift = this.addSetting("drift", new NumberSetting("Drift", 0.5F, 0.0F, 2.5F).step(0.1F));
    private final NumberSetting spinSpeed = this.addSetting("spin", new NumberSetting("Spin", 1.0F, 0.2F, 3.0F).step(0.1F));
    private final ModeSetting colorMode = this.addSetting("color", new ModeSetting("Color", "Theme", "Theme", "Manual"));
-   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -12614409));
-   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -14923108));
+   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -5740809));
+   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -5740809));
    private final BooleanSetting halo = this.addSetting("halo", new BooleanSetting("Halo", true));
    private final BooleanSetting blocks = this.addSetting("block-bounce", new BooleanSetting("Block Bounce", true));
    private final FloatingRelicsModule.Relic[] relics = new FloatingRelicsModule.Relic[32];

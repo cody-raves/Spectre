@@ -57,9 +57,9 @@ public final class CustomCrosshairModule extends ClientModule implements HudOver
    private final BooleanSetting centerDot = this.addSetting("center-dot", new BooleanSetting("Center Dot", false));
    private final BooleanSetting outline = this.addSetting("outline", new BooleanSetting("Outline", true));
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Custom", "Custom", "Accent"));
-   private final ColorSetting color = this.addSetting("color", new ColorSetting("Custom Color", -657929));
+   private final ColorSetting color = this.addSetting("color", new ColorSetting("Custom Color", -5740809));
    private final BooleanSetting targetTint = this.addSetting("target-tint", new BooleanSetting("Target Tint", false));
-   private final ColorSetting targetColor = this.addSetting("target-color", new ColorSetting("Target Color", -47814));
+   private final ColorSetting targetColor = this.addSetting("target-color", new ColorSetting("Target Color", -5740809));
    private final BooleanSetting dynamicGap = this.addSetting("dynamic-gap", new BooleanSetting("Dynamic Gap", false));
    private final NumberSetting spread = this.addSetting("spread", new NumberSetting("Spread", 4.0F, 1.0F, 12.0F).step(1.0F));
    private float tint;

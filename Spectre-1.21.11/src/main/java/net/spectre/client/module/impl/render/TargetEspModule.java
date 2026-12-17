@@ -46,9 +46,9 @@ public final class TargetEspModule extends ClientModule {
    private static final double BLINK_LENGTH = 0.22;
    private final ModeSetting style = this.addSetting("style", new ModeSetting("Style", "Ankh Circle", "Ankh Circle", "Horus Halo", "Sand Vortex", "Capstone"));
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Theme", "Theme", "Manual"));
-   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -12614409));
-   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -15189606));
-   private final ColorSetting hitColor = this.addSetting("hit-color", new ColorSetting("Hit Color", -2233345));
+   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -5740809));
+   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -5740809));
+   private final ColorSetting hitColor = this.addSetting("hit-color", new ColorSetting("Hit Color", -5740809));
    private final NumberSetting scale = this.addSetting("scale", new NumberSetting("Scale", 1.0F, 0.6F, 1.8F).step(0.1F));
    private final NumberSetting tempo = this.addSetting("tempo", new NumberSetting("Tempo", 1.0F, 0.3F, 2.4F).step(0.1F));
    private final NumberSetting opacity = this.addSetting("opacity", new NumberSetting("Opacity", 0.9F, 0.2F, 1.0F).step(0.05F));

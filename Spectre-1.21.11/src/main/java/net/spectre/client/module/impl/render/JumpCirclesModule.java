@@ -64,7 +64,7 @@ public final class JumpCirclesModule extends ClientModule {
    private static final float LOGO_DROP = 0.0126953125F;
    private static final float LOGO_GLOW_SCALE = 1.5F;
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Accent", "Accent", "Custom"));
-   private final ColorSetting color = this.addSetting("color", new ColorSetting("Custom Color", -1853860));
+   private final ColorSetting color = this.addSetting("color", new ColorSetting("Custom Color", -5740809));
    private final NumberSetting size = this.addSetting("size", new NumberSetting("Size", 1.2F, 0.5F, 3.0F).step(0.1F));
    private final NumberSetting duration = this.addSetting("duration", new NumberSetting("Duration", 1.0F, 0.3F, 3.0F).step(0.1F));
    private final BooleanSetting logo = this.addSetting("logo", new BooleanSetting("Logo", true));

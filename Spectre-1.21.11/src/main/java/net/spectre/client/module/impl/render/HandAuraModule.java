@@ -22,12 +22,12 @@ public final class HandAuraModule extends ClientModule {
    private static final long BREATH_NANOS = 3200000000L;
    private static final long SHEEN_NANOS = 4400000000L;
    private final ModeSetting colorMode = this.addSetting("color", new ModeSetting("Color", "Theme", "Theme", "Manual"));
-   private final ColorSetting glowColor = this.addSetting("glow-color", new ColorSetting("Glow Color", -13338378));
+   private final ColorSetting glowColor = this.addSetting("glow-color", new ColorSetting("Glow Color", -5740809));
    private final NumberSetting aura = this.addSetting("aura", new NumberSetting("Aura", 65.0F, 0.0F, 100.0F).step(5.0F));
    private final NumberSetting reach = this.addSetting("reach", new NumberSetting("Reach", 8.0F, 2.0F, 20.0F).step(1.0F));
    private final NumberSetting rim = this.addSetting("rim", new NumberSetting("Rim", 40.0F, 0.0F, 100.0F).step(5.0F));
    private final NumberSetting sheen = this.addSetting("sheen", new NumberSetting("Sheen", 25.0F, 0.0F, 100.0F).step(5.0F));
-   private final ColorSetting sheenColor = this.addSetting("sheen-color", new ColorSetting("Sheen Color", -3153665));
+   private final ColorSetting sheenColor = this.addSetting("sheen-color", new ColorSetting("Sheen Color", -5740809));
    private final BooleanSetting breathe = this.addSetting("breathe", new BooleanSetting("Breathe", true));
 
    public HandAuraModule() {

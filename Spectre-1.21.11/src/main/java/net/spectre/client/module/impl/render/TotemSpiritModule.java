@@ -59,8 +59,8 @@ public final class TotemSpiritModule extends ClientModule {
    private final BooleanSetting own = this.addSetting("own", new BooleanSetting("Own Pops", false));
    private final BooleanSetting throughWalls = this.addSetting("through-walls", new BooleanSetting("Through Walls", false));
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Theme", "Theme", "Manual"));
-   private final ColorSetting bodyColor = this.addSetting("body-color", new ColorSetting("Body Color", -11891723));
-   private final ColorSetting auraColor = this.addSetting("aura-color", new ColorSetting("Aura Color", -14860125));
+   private final ColorSetting bodyColor = this.addSetting("body-color", new ColorSetting("Body Color", -5740809));
+   private final ColorSetting auraColor = this.addSetting("aura-color", new ColorSetting("Aura Color", -5740809));
    private final TotemSpiritModule.Spirit[] spirits = new TotemSpiritModule.Spirit[12];
    private final GlyphCanvas canvas = new GlyphCanvas();
    private final GlyphTint palette = new GlyphTint();

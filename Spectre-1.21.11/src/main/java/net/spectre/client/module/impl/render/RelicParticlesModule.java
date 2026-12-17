@@ -64,8 +64,8 @@ public final class RelicParticlesModule extends ClientModule {
    private final NumberSetting limit = this.addSetting("limit", new NumberSetting("Limit", 240.0F, 40.0F, CAPACITY).step(10.0F));
    private final BooleanSetting halo = this.addSetting("halo", new BooleanSetting("Halo", true));
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Theme", "Theme", "Manual"));
-   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -12548362));
-   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -14992226));
+   private final ColorSetting mainColor = this.addSetting("main-color", new ColorSetting("Main Color", -5740809));
+   private final ColorSetting secondColor = this.addSetting("second-color", new ColorSetting("Second Color", -5740809));
    private final GlyphSwarm swarm = new GlyphSwarm(CAPACITY);
    private final GlyphCanvas canvas = new GlyphCanvas();
    private final GlyphTint palette = new GlyphTint();
