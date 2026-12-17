@@ -112,6 +112,7 @@ import net.spectre.client.module.impl.render.TracersModule;
 import net.spectre.client.module.impl.render.TrajectoriesModule;
 import net.spectre.client.module.impl.render.XrayModule;
 import net.spectre.client.module.impl.render.ZoomModule;
+import net.spectre.client.module.impl.render.VisualsPlusModule;
 import net.spectre.client.module.impl.render.character.CharacterModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -241,5 +242,6 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new TracersModule(),
          new PerformanceModule()
       );
+      modules.addAll(VisualsPlusModule.createPlaceholders());
    }
 }

@@ -19,6 +19,7 @@ public final class ModuleCategory {
    public static final ModuleCategory BASE_RAID = register("BASE_RAID", "Base Raid", ModuleCategory.Icon.HOUSE);
    public static final ModuleCategory BASE_BUILDER = register("BASE_BUILDER", "Base Builder", ModuleCategory.Icon.PAPYRUS);
    public static final ModuleCategory VISUALS = register("VISUALS", "Visuals", ModuleCategory.Icon.MONITOR);
+   public static final ModuleCategory VISUALS_PLUS = register("VISUALS_PLUS", "VisualsPlus", ModuleCategory.Icon.EYE);
    private final String id;
    private final String displayName;
    private final ModuleCategory.Icon icon;

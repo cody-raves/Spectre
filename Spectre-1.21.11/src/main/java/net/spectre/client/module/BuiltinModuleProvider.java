@@ -117,6 +117,7 @@ import net.spectre.client.module.impl.render.TracersModule;
 import net.spectre.client.module.impl.render.TrajectoriesModule;
 import net.spectre.client.module.impl.render.XrayModule;
 import net.spectre.client.module.impl.render.ZoomModule;
+import net.spectre.client.module.impl.render.VisualsPlusModule;
 import net.spectre.client.module.impl.render.character.CharacterModule;
 import net.spectre.client.module.impl.raven.RavenClientModules;
 import net.spectre.client.module.impl.raven.RavenCombatModules;
@@ -263,6 +264,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
       ));
       modules.addAll(RavenCombatModules.create());
       modules.addAll(RavenMovementModules.create());
+      modules.addAll(VisualsPlusModule.createPlaceholders());
       modules.addAll(RavenPlayerModules.create());
       modules.addAll(RavenWorldModules.create());
       modules.addAll(RavenRenderModules.create());

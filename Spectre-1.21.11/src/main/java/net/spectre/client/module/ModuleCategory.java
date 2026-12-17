@@ -19,6 +19,7 @@ public final class ModuleCategory {
    public static final ModuleCategory BASE_RAID = register("BASE_RAID", "Base Raid", ModuleCategory.Icon.HOUSE);
    public static final ModuleCategory BASE_BUILDER = register("BASE_BUILDER", "Base Builder", ModuleCategory.Icon.PAPYRUS);
    public static final ModuleCategory VISUALS = register("VISUALS", "Visuals", ModuleCategory.Icon.MONITOR);
+   public static final ModuleCategory VISUALS_PLUS = register("VISUALS_PLUS", "VisualsPlus", ModuleCategory.Icon.EYE);
    public static final ModuleCategory RAVEN_COMBAT = register("RAVEN_COMBAT", "Raven Combat", ModuleCategory.Icon.CROSSHAIR);
    public static final ModuleCategory RAVEN_MOVEMENT = register("RAVEN_MOVEMENT", "Raven Movement", ModuleCategory.Icon.CHEVRON);
    public static final ModuleCategory RAVEN_PLAYER = register("RAVEN_PLAYER", "Raven Player", ModuleCategory.Icon.HOUSE);
