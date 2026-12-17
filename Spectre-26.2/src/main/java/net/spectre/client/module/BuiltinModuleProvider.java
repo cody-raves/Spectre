@@ -77,7 +77,6 @@ import net.spectre.client.module.impl.render.BlockEntityDebugModule;
 import net.spectre.client.module.impl.render.BlockEspModule;
 import net.spectre.client.module.impl.render.BlockOverlayModule;
 import net.spectre.client.module.impl.render.ChunkScannerModule;
-import net.spectre.client.module.impl.render.ColorGradingModule;
 import net.spectre.client.module.impl.render.CustomCrosshairModule;
 import net.spectre.client.module.impl.render.CustomFovModule;
 import net.spectre.client.module.impl.render.CustomGlintModule;
@@ -225,7 +224,6 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new RelicParticlesModule(),
          new MotionBlurModule(),
          new SpectreSkyModule(),
-         new ColorGradingModule(),
          new JumpCirclesModule(),
          new SpectralHoodModule(),
          new CharacterModule(),

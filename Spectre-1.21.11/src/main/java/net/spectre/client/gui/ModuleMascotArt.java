@@ -103,7 +103,6 @@ public final class ModuleMascotArt {
             case "particles"->{p.circle(0,-4,22,INK);p.circle(0,-4,18,BLUE);p.rect(-17,16,34,9,GOLD);for(int i=0;i<6;i++){float a=i*1.047f+t*.5f;p.circle(cos(a)*12,-4+sin(a)*12,1.8f,WHITE);}}
             case "motion-blur"->{P g=p.at(0,-5,t*2);for(int i=0;i<4;i++){P blade=g.at(0,0,i*1.57f);blade.poly(BLUE,0,0,17,-4,18,11,5,6);blade.poly(0x667bbbcf,0,0,20,7,14,16);}p.line(GOLD,3,0,-4,0,24);p.circle(0,-5,3,GOLD);}
             case "atmosphere"->{bottle(p,0,0,0xff528292);P g=p.at(w*3,-2,0);cloud(g,0,0);p.line(WHITE,1,-15,-13,-15,10);}
-            case "color-grading"->{for(int i=0;i<5;i++){P g=p.at(0,14,-.65f+q*.3f+i*(.1f+q*.16f));g.rect(-5,-38,10,40,new int[]{RED,GOLD,GREEN,BLUE,PURPLE}[i]);}p.circle(0,14,3,WHITE);}
             case "jump-circles"->{p.arc(0,9+w*8,24,0,6.283f,PURPLE,3);p.circle(-10,9+w*8,3,WHITE);}
             case "pharaoh-headdress"->{p.poly(WHITE,-34,18,-30,-19,-17,-32,17,-32,30,-19,34,18,24,11,13,22,0,13,-13,22,-24,11);p.rect(-17,-18,34,26,INK);p.rect(-12,-12,7,12,BLUE);p.rect(5,-12,7,12,BLUE);}
             case "character-3d"->{p.line(GOLD,3,-21,-22,21,-22);p.line(WHITE,1,-14,-22,-9,0+w*3);p.line(WHITE,1,14,-22,9,0-w*3);person(p,0,6,BLUE);p.line(WHITE,2,-9,0+w*3,9,0-w*3);}

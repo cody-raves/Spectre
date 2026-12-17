@@ -48,7 +48,6 @@
     "MixinClientConnection",
     "MixinClientLevel",
     "MixinClientPacketListener",
-    "MixinColorGradingGameRenderer",
     "MixinCustomCrosshairGui",
     "MixinCustomFovGameRenderer",
     "MixinCustomGlintTextureTransform",
