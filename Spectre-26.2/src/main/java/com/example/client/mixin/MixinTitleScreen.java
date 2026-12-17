@@ -1,5 +1,6 @@
 package com.example.client.mixin;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
@@ -15,7 +16,7 @@ public abstract class MixinTitleScreen {
    private void spectre$modulesButton(CallbackInfo ci) {
       TitleScreen screen = (TitleScreen)(Object)this;
       ((AccessorScreen)(Object)screen).spectre$addRenderableWidget(Button.builder(Component.literal("Open Modules"), button -> {
-         screen.getMinecraft().setScreen(new ImGuiScreen());
+         Minecraft.getInstance().gui.setScreen(new ImGuiScreen());
       }).bounds(8, screen.height - 28, 110, 20).build());
    }
 }

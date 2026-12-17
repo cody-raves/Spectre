@@ -1,5 +1,6 @@
 package net.spectre.client.module;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.spectre.client.module.impl.client.HotkeysModule;
 import net.spectre.client.module.impl.client.HudModule;
@@ -126,7 +127,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
 
    @Override
    public List<ClientModule> createModules() {
-      return List.of(
+      List<ClientModule> modules = new ArrayList<>(List.of(
          new AimAssistModule(),
          new SingleAnchorMacroModule(),
          new CrystalMacroModule(),
@@ -241,7 +242,8 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new net.spectre.client.module.impl.misc.BuilderModule(),
          new TracersModule(),
          new PerformanceModule()
-      );
+      ));
       modules.addAll(VisualsPlusModule.createPlaceholders());
+      return modules;
    }
 }
