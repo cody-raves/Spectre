@@ -30,9 +30,9 @@ public final class CustomGlintModule extends ClientModule {
    private static final String COLOR_CUSTOM = "Custom";
    private static final String COLOR_ACCENT = "Accent";
    private final ModeSetting colorMode = this.addSetting("color-mode", new ModeSetting("Color", "Custom", "Custom", "Accent"));
-   private final ColorSetting itemColor = this.addSetting("item-color", new ColorSetting("Item Color", -9524994));
+   private final ColorSetting itemColor = this.addSetting("item-color", new ColorSetting("Item Color", -5740809));
    private final BooleanSetting separateArmor = this.addSetting("separate-armor", new BooleanSetting("Separate Armor", false));
-   private final ColorSetting armorColor = this.addSetting("armor-color", new ColorSetting("Armor Color", -3697942));
+   private final ColorSetting armorColor = this.addSetting("armor-color", new ColorSetting("Armor Color", -5740809));
    private final NumberSetting intensity = this.addSetting("intensity", new NumberSetting("Intensity", 1.0F, 0.05F, 1.0F).step(0.05F));
    private final NumberSetting speed = this.addSetting("speed", new NumberSetting("Speed", 1.0F, 0.1F, 4.0F).step(0.1F));
    private final NumberSetting patternSize = this.addSetting("pattern-size", new NumberSetting("Pattern Size", 1.0F, 0.25F, 4.0F).step(0.25F));

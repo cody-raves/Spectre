@@ -10,6 +10,7 @@ import net.fabricmc.api.Environment;
 public final class ModuleCategory {
    private static final List<ModuleCategory> REGISTERED = new ArrayList<>();
    private static volatile List<ModuleCategory> values = List.of();
+   public static final ModuleCategory BRIDGE = register("BRIDGE", "Bridge", ModuleCategory.Icon.PAPYRUS);
    public static final ModuleCategory COMBAT = register("COMBAT", "Combat", ModuleCategory.Icon.CROSSHAIR);
    public static final ModuleCategory MISC = register("MISC", "Misc", ModuleCategory.Icon.GRID);
    public static final ModuleCategory DONUT = register("DONUT", "Donut", ModuleCategory.Icon.RING);
