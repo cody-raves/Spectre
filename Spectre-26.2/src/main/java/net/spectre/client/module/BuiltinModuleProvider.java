@@ -233,6 +233,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new TimeChangerModule(),
          new LowHealthWarningModule(),
          new HudModule(),
+         new net.spectre.client.module.impl.client.SpectreZeroModule(),
          new SpotifyHudModule(),
          new RegionMapModule(),
          new HiveMapModule(),

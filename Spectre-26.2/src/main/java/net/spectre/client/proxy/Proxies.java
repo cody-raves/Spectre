@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
+import net.spectre.client.util.FilePrivacy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -285,6 +286,7 @@ public final class Proxies {
          Path path = configPath();
          List<Proxy> saved = new ArrayList<>();
          if (Files.isRegularFile(path)) {
+            FilePrivacy.restrictFile(path);
             try (Reader reader = Files.newBufferedReader(path)) {
                JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
                int version = integer(root, "version");
@@ -392,6 +394,9 @@ public final class Proxies {
             } catch (IOException var9) {
                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
             }
+
+            FilePrivacy.restrictDirectory(path.getParent());
+            FilePrivacy.restrictFile(path);
          } catch (IOException var11) {
             LOGGER.warn("[Spectre] Failed to save the proxy list", var11);
          }

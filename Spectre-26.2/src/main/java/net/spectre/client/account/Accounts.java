@@ -26,6 +26,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.util.Util;
+import net.spectre.client.util.FilePrivacy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -322,6 +323,7 @@ public final class Accounts {
          this.loaded = true;
          Path path = configPath();
          if (Files.isRegularFile(path)) {
+            FilePrivacy.restrictFile(path);
             try {
                label101: {
                   try (Reader reader = Files.newBufferedReader(path)) {
@@ -435,6 +437,9 @@ public final class Accounts {
             } catch (IOException var9) {
                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
             }
+
+            FilePrivacy.restrictDirectory(path.getParent());
+            FilePrivacy.restrictFile(path);
          } catch (IOException var11) {
             LOGGER.warn("[Spectre] Failed to save the account list", var11);
          }

@@ -5567,6 +5567,17 @@
       "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/client/HudModule.java"
     },
     {
+      "id": "spectre-zero",
+      "name": "SpectreZero",
+      "description": "Use the normal Minecraft title screen, loading screen, menus and font instead of the Spectre look.",
+      "category": "Spectre Client",
+      "action": false,
+      "hold": false,
+      "key": null,
+      "settings": [],
+      "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/client/SpectreZeroModule.java"
+    },
+    {
       "id": "spotify-hud",
       "name": "Media Player",
       "description": "Watch YouTube and play SoundCloud in-game, with an optional desktop media HUD.",

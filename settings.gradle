@@ -3,3 +3,4 @@ pluginManagement {
 }
 rootProject.name = 'spectre'
 include 'Spectre-26.2'
+if (file('Spectre-1.21.11').isDirectory()) { include 'Spectre-1.21.11' }
