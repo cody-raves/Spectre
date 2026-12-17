@@ -5049,48 +5049,6 @@
       "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/render/AtmosphereModule.java"
     },
     {
-      "id": "color-grading",
-      "name": "Color Grading",
-      "description": "Adds color, contrast and a vignette to the world.",
-      "category": "Visuals",
-      "action": false,
-      "hold": false,
-      "key": null,
-      "settings": [
-        {
-          "label": "Vibrance",
-          "type": "Number",
-          "default": "35.0",
-          "range": "0.0 to 100.0"
-        },
-        {
-          "label": "Contrast",
-          "type": "Number",
-          "default": "8.0",
-          "range": "-20.0 to 40.0"
-        },
-        {
-          "label": "Brightness",
-          "type": "Number",
-          "default": "3.0",
-          "range": "-20.0 to 30.0"
-        },
-        {
-          "label": "Warmth",
-          "type": "Number",
-          "default": "15.0",
-          "range": "-100.0 to 100.0"
-        },
-        {
-          "label": "Vignette",
-          "type": "Number",
-          "default": "30.0",
-          "range": "0.0 to 100.0"
-        }
-      ],
-      "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/render/ColorGradingModule.java"
-    },
-    {
       "id": "jump-circles",
       "name": "Jump Circles",
       "description": "Draws a fading Spectre ring where you jump.",
@@ -5565,6 +5523,17 @@
         }
       ],
       "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/client/HudModule.java"
+    },
+    {
+      "id": "spectre-zero",
+      "name": "SpectreZero",
+      "description": "Use the normal Minecraft title screen, loading screen, menus and font instead of the Spectre look.",
+      "category": "Spectre Client",
+      "action": false,
+      "hold": false,
+      "key": null,
+      "settings": [],
+      "source": "Spectre-26.2/src/main/java/net/spectre/client/module/impl/client/SpectreZeroModule.java"
     },
     {
       "id": "spotify-hud",

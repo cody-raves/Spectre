@@ -104,7 +104,6 @@ public final class ModuleMascotCatalog {
         add("particles","Particles","Snow globe","Shakes a globe and watches its motes settle");
         add("motion-blur","Motion Blur","Pinwheel","Spins a pinwheel with translucent trailing spokes");
         add("atmosphere","Atmosphere","Cloud jar","Turns a jar holding a tiny cloud");
-        add("color-grading","Color Grading","Color swatch fan","Fans colored swatches open and closed");
         add("jump-circles","Jump Circles","Hula hoop","Raises and lowers a hoop beneath the hem");
         add("pharaoh-headdress","Spectral Hood","Ghost hood","Pulls on a ghost hood with glowing eyes");
         add("character-3d","3D Character","Marionette","Moves a tiny figure with puppet strings");

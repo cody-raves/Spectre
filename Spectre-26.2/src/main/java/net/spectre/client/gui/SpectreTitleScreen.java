@@ -2,6 +2,7 @@ package net.spectre.client.gui;
 
 import net.spectre.client.config.ThemeStore;
 import net.spectre.client.imgui.ImGuiManager;
+import net.spectre.client.module.impl.client.SpectreZeroModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +15,7 @@ public final class SpectreTitleScreen extends TitleScreen {
    private final MainMenuRenderer menu = new MainMenuRenderer(this);
 
    public static boolean enabled() {
-      return ThemeStore.get().customMainMenu.get();
+      return ThemeStore.get().customMainMenu.get() && !SpectreZeroModule.on();
    }
 
    @Override

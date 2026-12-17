@@ -1,0 +1,37 @@
+{
+  "spawner_notify": {
+    "sounds": [
+      "spectre:spawner_notify"
+    ]
+  },
+  "match_a_click": {
+    "sounds": [
+      "spectre:match_a_click"
+    ]
+  },
+  "match_b_scroll_loop": {
+    "sounds": [
+      "spectre:match_b_scroll_loop"
+    ]
+  },
+  "match_c_hover": {
+    "sounds": [
+      "spectre:match_c_hover"
+    ]
+  },
+  "match_d_slider": {
+    "sounds": [
+      "spectre:match_d_slider"
+    ]
+  },
+  "match_e_toggle_on": {
+    "sounds": [
+      "spectre:match_e_toggle_on"
+    ]
+  },
+  "match_e_toggle_off": {
+    "sounds": [
+      "spectre:match_e_toggle_off"
+    ]
+  }
+}

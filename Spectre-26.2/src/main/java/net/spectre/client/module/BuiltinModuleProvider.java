@@ -1,5 +1,6 @@
 package net.spectre.client.module;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.spectre.client.module.impl.client.HotkeysModule;
 import net.spectre.client.module.impl.client.HudModule;
@@ -72,12 +73,11 @@ import net.spectre.client.module.impl.movement.SpeedModule;
 import net.spectre.client.module.impl.movement.SpiderModule;
 import net.spectre.client.module.impl.movement.SprintModule;
 import net.spectre.client.module.impl.movement.TridentBoostModule;
-import net.spectre.client.module.impl.render.AtmosphereModule;
+import net.spectre.client.module.impl.render.SpectreSkyModule;
 import net.spectre.client.module.impl.render.BlockEntityDebugModule;
 import net.spectre.client.module.impl.render.BlockEspModule;
 import net.spectre.client.module.impl.render.BlockOverlayModule;
 import net.spectre.client.module.impl.render.ChunkScannerModule;
-import net.spectre.client.module.impl.render.ColorGradingModule;
 import net.spectre.client.module.impl.render.CustomCrosshairModule;
 import net.spectre.client.module.impl.render.CustomFovModule;
 import net.spectre.client.module.impl.render.CustomGlintModule;
@@ -113,6 +113,7 @@ import net.spectre.client.module.impl.render.TracersModule;
 import net.spectre.client.module.impl.render.TrajectoriesModule;
 import net.spectre.client.module.impl.render.XrayModule;
 import net.spectre.client.module.impl.render.ZoomModule;
+import net.spectre.client.module.impl.render.VisualsPlusModule;
 import net.spectre.client.module.impl.render.character.CharacterModule;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -126,7 +127,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
 
    @Override
    public List<ClientModule> createModules() {
-      return List.of(
+      List<ClientModule> modules = new ArrayList<>(List.of(
          new AimAssistModule(),
          new SingleAnchorMacroModule(),
          new CrystalMacroModule(),
@@ -224,8 +225,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new TotemSpiritModule(),
          new RelicParticlesModule(),
          new MotionBlurModule(),
-         new AtmosphereModule(),
-         new ColorGradingModule(),
+         new SpectreSkyModule(),
          new JumpCirclesModule(),
          new SpectralHoodModule(),
          new CharacterModule(),
@@ -233,6 +233,7 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new TimeChangerModule(),
          new LowHealthWarningModule(),
          new HudModule(),
+         new net.spectre.client.module.impl.client.SpectreZeroModule(),
          new SpotifyHudModule(),
          new RegionMapModule(),
          new HiveMapModule(),
@@ -241,6 +242,8 @@ public final class BuiltinModuleProvider implements ModuleProvider {
          new net.spectre.client.module.impl.misc.BuilderModule(),
          new TracersModule(),
          new PerformanceModule()
-      );
+      ));
+      modules.addAll(VisualsPlusModule.createPlaceholders());
+      return modules;
    }
 }

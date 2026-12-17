@@ -49,10 +49,10 @@ def main():
 
     catalog = json.loads((ROOT / "docs/modules.json").read_text(encoding="utf-8"))
     assert catalog["version"] == version
-    assert len(catalog["modules"]) == 114
+    assert len(catalog["modules"]) == 115
     assert not any(m["id"] == "discord-presence" for m in catalog["modules"])
     assert not any("webhook" in s["label"].lower() or "discord" in s["label"].lower() for m in catalog["modules"] for s in m["settings"])
-    checks.append("PASS: generated reference has 114 modules and no removed controls")
+    checks.append("PASS: generated reference has 115 modules and no removed controls")
 
     source = (ROOT / "Spectre-26.2/src/main/java/net/spectre/client/config/ShareDictionary.java").read_text(encoding="utf-8")
     def strings(name):

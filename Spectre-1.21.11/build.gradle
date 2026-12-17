@@ -1,0 +1,31 @@
+plugins {
+    id 'fabric-loom' version '1.15.5'
+}
+version = '0.9.1+mc1.21.11'
+group = 'net.spectre'
+base { archivesName = 'spectre' }
+repositories {
+    mavenCentral()
+    maven { url = uri('https://maven.dimaskama.net/releases'); content { includeGroup 'net.dimaskama' } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
+    for (artifact in ['imgui-java-binding', 'imgui-java-lwjgl3', 'imgui-java-natives-windows', 'imgui-java-natives-linux', 'imgui-java-natives-macos']) {
+        implementation include("io.github.spair:${artifact}:1.90.0")
+    }
+    implementation include('io.netty:netty-codec-socks:4.2.15.Final')
+    implementation include('io.netty:netty-handler-proxy:4.2.15.Final')
+    modImplementation include('net.dimaskama:mcef-modern:0.3.3+mc1.21.11.jcef146.0.10')
+    implementation 'me.friwi:jcef-api:jcef-d3de827+cef-146.0.10+g8219561+chromium-146.0.7680.179'
+    implementation 'me.friwi:jcefmaven:146.0.10'
+}
+loom { accessWidenerPath = file('src/main/resources/spectre.accesswidener') }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '5000']
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(21); withSourcesJar() }
